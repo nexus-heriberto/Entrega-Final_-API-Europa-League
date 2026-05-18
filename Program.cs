@@ -1,5 +1,7 @@
 using EuropaLeagueAPI.Data;
 using Microsoft.EntityFrameworkCore;
+using YourNamespace.Data;
+using YourNamespace.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -40,3 +42,6 @@ app.MapGet("/api/meta", () => Results.Ok(new
 app.MapControllers();
 
 app.Run();
+builder.Services.AddScoped<ITeamRepository, TeamRepository>();
+
+builder.Services.AddScoped<ITeamService, TeamService>();

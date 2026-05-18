@@ -8,4 +8,6 @@ public class Referee
     public string Nationality { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? UpdatedAt { get; set; }
+
+    public ICollection<Match> Matches { get; set; } = new List<Match>();
 }

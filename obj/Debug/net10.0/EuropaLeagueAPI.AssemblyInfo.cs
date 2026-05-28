@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EuropaLeagueAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f6ee8e7a0b2b842020a303185815b5ce61731b13")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+92fdf7279ea630f097b7102556ba2f9405d56c75")]
 [assembly: System.Reflection.AssemblyProductAttribute("EuropaLeagueAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EuropaLeagueAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

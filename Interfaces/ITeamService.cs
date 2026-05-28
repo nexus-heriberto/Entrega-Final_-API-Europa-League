@@ -1,20 +1,13 @@
-﻿using System.Collections.Generic;
-using System.Threading.Tasks;
+﻿using EuropaLeagueAPI.DTOs;
 
-namespace YourNamespace.Services
+namespace EuropaLeagueAPI.Interfaces;
+
+public interface ITeamService
 {
-    public interface ITeamService
-    {
-        Task<IEnumerable<TeamDto>> GetAllTeamsAsync();
-        Task<TeamDto> GetTeamByIdAsync(int id);
-        Task AddTeamAsync(TeamDto teamDto);
-        Task UpdateTeamAsync(TeamDto teamDto);
-        Task DeleteTeamAsync(int id);
-    }
-}
-namespace EuropaLeagueAPI.Interfaces
-{
-    public class ITeamService
-    {
-    }
+    Task<IReadOnlyList<TeamResponseDto>> GetAllAsync(CancellationToken cancellationToken = default);
+    Task<TeamResponseDto?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<SponsorResponseDto>?> GetSponsorsAsync(int teamId, CancellationToken cancellationToken = default);
+    Task<TeamResponseDto> CreateAsync(TeamCreateDto dto, CancellationToken cancellationToken = default);
+    Task<bool> UpdateAsync(int id, TeamCreateDto dto, CancellationToken cancellationToken = default);
+    Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
 }

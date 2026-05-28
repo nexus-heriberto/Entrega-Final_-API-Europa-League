@@ -1,54 +1,65 @@
 ﻿using EuropaLeagueAPI.Data;
 using EuropaLeagueAPI.Entities;
+using EuropaLeagueAPI.Interfaces;
 using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
-namespace YourNamespace.Data
+namespace EuropaLeagueAPI.Repositories;
+
+public class TeamRepository : ITeamRepository
 {
-    public class TeamRepository : ITeamRepository
+    private readonly AppDbContext _context;
+
+    public TeamRepository(AppDbContext context)
     {
-        private readonly AppDbContext _context;
+        _context = context;
+    }
 
-        // Constructor con inyección de dependencia
-        public TeamRepository(AppDbContext context)
-        {
-            _context = context;
-        }
+    public async Task<IReadOnlyList<Team>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return await _context.Teams
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+    }
 
-        public async Task<List<Team>> GetAllAsync()
-        {
-            return await _context.Teams.ToListAsync();
-        }
+    public async Task<Team?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+    {
+        return await _context.Teams.FindAsync([id], cancellationToken);
+    }
 
-        public async Task<Team> GetByIdAsync(int id)
-        {
-            returnawait _context.Teams.FindAsync(id);
-        }
+    public async Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default)
+    {
+        return await _context.Teams.AnyAsync(t => t.Id == id, cancellationToken);
+    }
 
-        public async Task AddAsync(Team team)
-        {
-            await _context.Teams.AddAsync(team);
-        }
+    public async Task<IReadOnlyList<Sponsor>> GetSponsorsByTeamIdAsync(
+        int teamId,
+        CancellationToken cancellationToken = default)
+    {
+        return await _context.TeamSponsors
+            .AsNoTracking()
+            .Where(ts => ts.TeamId == teamId)
+            .Include(ts => ts.Sponsor)
+            .Select(ts => ts.Sponsor!)
+            .ToListAsync(cancellationToken);
+    }
 
-        public async Task UpdateAsync(Team team)
-        {
-            _context.Teams.Update(team);
-        }
+    public async Task AddAsync(Team team, CancellationToken cancellationToken = default)
+    {
+        await _context.Teams.AddAsync(team, cancellationToken);
+    }
 
-        public async Task DeleteAsync(int id)
-        {
-            var team = await _context.Teams.FindAsync(id);
-            if (team != null)
-            {
-                _context.Teams.Remove(team);
-            }
-        }
+    public void Update(Team team)
+    {
+        _context.Teams.Update(team);
+    }
 
-        public async Task<int> SaveChangesAsync()
-        {
-            return await _context.SaveChangesAsync();
-        }
+    public void Remove(Team team)
+    {
+        _context.Teams.Remove(team);
+    }
+
+    public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    {
+        return await _context.SaveChangesAsync(cancellationToken);
     }
 }

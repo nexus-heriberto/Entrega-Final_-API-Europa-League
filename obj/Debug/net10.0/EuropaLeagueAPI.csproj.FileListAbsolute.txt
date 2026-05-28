@@ -483,4 +483,5 @@ c:\Users\Usuario\source\repos\nexus-heriberto\Entrega-Final_-API-Europa-League\o
 c:\Users\Usuario\source\repos\nexus-heriberto\Entrega-Final_-API-Europa-League\obj\Debug\net10.0\EuropaLeagueAPI.pdb
 c:\Users\Usuario\source\repos\nexus-heriberto\Entrega-Final_-API-Europa-League\obj\Debug\net10.0\EuropaLeagueAPI.genruntimeconfig.cache
 c:\Users\Usuario\source\repos\nexus-heriberto\Entrega-Final_-API-Europa-League\obj\Debug\net10.0\ref\EuropaLeagueAPI.dll
-C:\Users\Usuario\source\repos\nexus-heriberto\Entrega-Final_-API-Europa-League\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+c:\Users\Usuario\source\repos\nexus-heriberto\Entrega-Final_-API-Europa-League\bin\Debug\net10.0\AutoMapper.dll
+c:\Users\Usuario\source\repos\nexus-heriberto\Entrega-Final_-API-Europa-League\bin\Debug\net10.0\AutoMapper.Extensions.Microsoft.DependencyInjection.dll
